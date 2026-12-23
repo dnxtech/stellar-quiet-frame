@@ -1,0 +1,14 @@
+{
+  "format": "quiet-frame/capture@1",
+  "network": "Test SDF Network ; September 2015",
+  "contract": "CA6SKGDDRULQMFXLJ6PUSSWOMJUB3LAWHY7MKDY3TDCPDV3KVLA6WW5A",
+  "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+  "interval": {
+    "first": 128,
+    "last": 132
+  },
+  "recordedAt": "2026-12-23T21:41:04.656Z",
+  "recordedFrom": "no recorder: these ledgers predate the beacon, so the capture is empty",
+  "deliberateOmissions": [],
+  "updates": []
+}

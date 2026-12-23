@@ -1,0 +1,211 @@
+{
+  "format": "quiet-frame/reference@1",
+  "network": "Test SDF Network ; September 2015",
+  "contract": "CA6SKGDDRULQMFXLJ6PUSSWOMJUB3LAWHY7MKDY3TDCPDV3KVLA6WW5A",
+  "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+  "origin": "live",
+  "readAt": "2026-12-23T21:41:04.656Z",
+  "numbered": true,
+  "covered": {
+    "first": 6407662,
+    "last": 6407680
+  },
+  "updates": [
+    {
+      "ledger": 6407662,
+      "id": "0027520698733916160-0000000000",
+      "txHash": "11d5997e4bc57c420d1aad150d1b1e75585c0395cf4aac4d704518081f83eaf7",
+      "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+      "n": 1,
+      "tone": 18
+    },
+    {
+      "ledger": 6407663,
+      "id": "0027520703028981760-0000000000",
+      "txHash": "982b34d6293d109221b8286e764d378678ed28aec5bece39c96b513ef285af51",
+      "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+      "n": 2,
+      "tone": 52
+    },
+    {
+      "ledger": 6407667,
+      "id": "0027520720208859136-0000000000",
+      "txHash": "bd644168ac7c17a3279fa75d0e6697d0ed5a421ee82569df4bbbe6f27326e93a",
+      "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+      "n": 3,
+      "tone": 130
+    },
+    {
+      "ledger": 6407670,
+      "id": "0027520733093756928-0000000000",
+      "txHash": "fcb4d341d069af964730c79d7049fdd10a5365623c9bf7e15a7085556869ba59",
+      "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+      "n": 4,
+      "tone": 190
+    },
+    {
+      "ledger": 6407673,
+      "id": "0027520745978621952-0000000000",
+      "txHash": "daf140739f796703d0484bbd14b45e2eda52a0af071fb036b8d2ff1552c7026b",
+      "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+      "n": 5,
+      "tone": 230
+    },
+    {
+      "ledger": 6407674,
+      "id": "0027520750273544192-0000000000",
+      "txHash": "c851c88809019c60276877c5bbdcdcce8417981ab0376c3321f827d9cbb27a93",
+      "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+      "n": 6,
+      "tone": 275
+    },
+    {
+      "ledger": 6407678,
+      "id": "0027520767453421568-0000000000",
+      "txHash": "744d8238883308d1babf9f615e4f355a5ca9b1b0754f91884ca8db7302853bbd",
+      "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+      "n": 7,
+      "tone": 330
+    }
+  ],
+  "headers": [
+    {
+      "sequence": 6407662,
+      "hash": "1fc9d314dd43888a1473075fb231b58b9cb66a081787d64bd7abfbd35274c23c",
+      "closedAt": "2026-12-23T21:39:28Z",
+      "successful": 46,
+      "failed": 2
+    },
+    {
+      "sequence": 6407663,
+      "hash": "887961a623d1e48db5790cd4c05990e4926656996cf4dadac6b22abe883561e0",
+      "closedAt": "2026-12-23T21:39:33Z",
+      "successful": 53,
+      "failed": 0
+    },
+    {
+      "sequence": 6407664,
+      "hash": "f62c38354ea587d30a8c2f773ee42976632117993f0e58b9e44c7d5db7533957",
+      "closedAt": "2026-12-23T21:39:38Z",
+      "successful": 40,
+      "failed": 5
+    },
+    {
+      "sequence": 6407665,
+      "hash": "c45232c58dcf8b7fab5f2a6f9a70dacd6658c5a9c7345eeebd215340f570ee55",
+      "closedAt": "2026-12-23T21:39:43Z",
+      "successful": 51,
+      "failed": 2
+    },
+    {
+      "sequence": 6407666,
+      "hash": "f859c7a421bfdeb7f5d117eae0da543a80fed3bed35a1e4fa7477752f67abfe0",
+      "closedAt": "2026-12-23T21:39:48Z",
+      "successful": 45,
+      "failed": 2
+    },
+    {
+      "sequence": 6407667,
+      "hash": "fb9c7d2296cbf6c294d68172aa959324ef13fa7b872b30b47b0f507abe0c8436",
+      "closedAt": "2026-12-23T21:39:53Z",
+      "successful": 59,
+      "failed": 2
+    },
+    {
+      "sequence": 6407668,
+      "hash": "99b72ae02c93786fda60959b2fa1f8c0c81ab7f92241278c0828bda4a20694be",
+      "closedAt": "2026-12-23T21:39:58Z",
+      "successful": 44,
+      "failed": 3
+    },
+    {
+      "sequence": 6407669,
+      "hash": "8297b5bfa90b12363515cc5d849be76ce6b112b52df684b693d41d499a284b84",
+      "closedAt": "2026-12-23T21:40:03Z",
+      "successful": 38,
+      "failed": 3
+    },
+    {
+      "sequence": 6407670,
+      "hash": "0ecb9aefbe101dd68d28df63e53c25430624dc5bef0cabbe1801bd6ca760084f",
+      "closedAt": "2026-12-23T21:40:08Z",
+      "successful": 52,
+      "failed": 4
+    },
+    {
+      "sequence": 6407671,
+      "hash": "0d45f3afc00cb97e8d5ba5c73b557b736c8919f726db1506b5a5bc93a37472e3",
+      "closedAt": "2026-12-23T21:40:13Z",
+      "successful": 52,
+      "failed": 5
+    },
+    {
+      "sequence": 6407672,
+      "hash": "b9f594ddc516057f65722cabeeba5e45a3910c99a2f14694836a030dd050ab63",
+      "closedAt": "2026-12-23T21:40:18Z",
+      "successful": 44,
+      "failed": 0
+    },
+    {
+      "sequence": 6407673,
+      "hash": "aa82e5d6f068cb71e5c515bbb1f797e0c8eff8997bd6fbae1fb7a20f498dafaf",
+      "closedAt": "2026-12-23T21:40:23Z",
+      "successful": 42,
+      "failed": 1
+    },
+    {
+      "sequence": 6407674,
+      "hash": "80b6c75a30ea61727a991cad732738db7645c3e89ebbcee600590a6647bfe46d",
+      "closedAt": "2026-12-23T21:40:28Z",
+      "successful": 43,
+      "failed": 3
+    },
+    {
+      "sequence": 6407675,
+      "hash": "02ea23c0086d2e947c7381fb2cc70549e57c494c0616fa4d7c2b4cfdb4cd6d81",
+      "closedAt": "2026-12-23T21:40:33Z",
+      "successful": 35,
+      "failed": 3
+    },
+    {
+      "sequence": 6407676,
+      "hash": "feef655889b9e52f609085ac0139a3cf75ecb187723d5e7e1726933e552a8486",
+      "closedAt": "2026-12-23T21:40:38Z",
+      "successful": 32,
+      "failed": 4
+    },
+    {
+      "sequence": 6407677,
+      "hash": "48361f5abb94041501c046194afa86ccea2e7b31287fabedf66c16717f146dcd",
+      "closedAt": "2026-12-23T21:40:43Z",
+      "successful": 30,
+      "failed": 4
+    },
+    {
+      "sequence": 6407678,
+      "hash": "07a344f36a0d7d28b3e8af3231a9b2b727788da5735ce100340d0d8f24223e6e",
+      "closedAt": "2026-12-23T21:40:48Z",
+      "successful": 49,
+      "failed": 2
+    },
+    {
+      "sequence": 6407679,
+      "hash": "daf73f59b7175034a20081025711ca80586caf2459c72f3ee368618ae6a3ce17",
+      "closedAt": "2026-12-23T21:40:53Z",
+      "successful": 32,
+      "failed": 1
+    },
+    {
+      "sequence": 6407680,
+      "hash": "c52638052b34616b0d2f7f720eb5c3c385ac6c0480464f78b6777f5cda28afca",
+      "closedAt": "2026-12-23T21:40:58Z",
+      "successful": 33,
+      "failed": 2
+    }
+  ],
+  "sources": [
+    "RPC contract events",
+    "the beacon's contract storage"
+  ],
+  "problems": []
+}

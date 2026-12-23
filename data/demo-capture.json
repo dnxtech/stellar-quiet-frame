@@ -1,0 +1,68 @@
+{
+  "format": "quiet-frame/capture@1",
+  "network": "Test SDF Network ; September 2015",
+  "contract": "CA6SKGDDRULQMFXLJ6PUSSWOMJUB3LAWHY7MKDY3TDCPDV3KVLA6WW5A",
+  "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+  "interval": {
+    "first": 6407662,
+    "last": 6407680
+  },
+  "recordedAt": "2026-12-23T21:41:01.657Z",
+  "recordedFrom": "RPC getEvents, polled while the updates were published",
+  "deliberateOmissions": [
+    {
+      "n": 4,
+      "note": "The recorder was told to discard update #4 as it arrived."
+    }
+  ],
+  "updates": [
+    {
+      "ledger": 6407662,
+      "id": "0027520698733916160-0000000000",
+      "txHash": "11d5997e4bc57c420d1aad150d1b1e75585c0395cf4aac4d704518081f83eaf7",
+      "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+      "n": 1,
+      "tone": 18
+    },
+    {
+      "ledger": 6407663,
+      "id": "0027520703028981760-0000000000",
+      "txHash": "982b34d6293d109221b8286e764d378678ed28aec5bece39c96b513ef285af51",
+      "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+      "n": 2,
+      "tone": 52
+    },
+    {
+      "ledger": 6407667,
+      "id": "0027520720208859136-0000000000",
+      "txHash": "bd644168ac7c17a3279fa75d0e6697d0ed5a421ee82569df4bbbe6f27326e93a",
+      "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+      "n": 3,
+      "tone": 130
+    },
+    {
+      "ledger": 6407673,
+      "id": "0027520745978621952-0000000000",
+      "txHash": "daf140739f796703d0484bbd14b45e2eda52a0af071fb036b8d2ff1552c7026b",
+      "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+      "n": 5,
+      "tone": 230
+    },
+    {
+      "ledger": 6407674,
+      "id": "0027520750273544192-0000000000",
+      "txHash": "c851c88809019c60276877c5bbdcdcce8417981ab0376c3321f827d9cbb27a93",
+      "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+      "n": 6,
+      "tone": 275
+    },
+    {
+      "ledger": 6407678,
+      "id": "0027520767453421568-0000000000",
+      "txHash": "744d8238883308d1babf9f615e4f355a5ca9b1b0754f91884ca8db7302853bbd",
+      "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+      "n": 7,
+      "tone": 330
+    }
+  ]
+}

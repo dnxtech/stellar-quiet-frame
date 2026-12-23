@@ -1,0 +1,59 @@
+{
+  "network": "testnet",
+  "deployedAt": "2026-12-23T21:41:05.393Z",
+  "contractId": "CA6SKGDDRULQMFXLJ6PUSSWOMJUB3LAWHY7MKDY3TDCPDV3KVLA6WW5A",
+  "wasmHash": "ab21e557ed0a2b3a5d98375857d3826e4abe30825c8ffd1ad58a878d3b10ea67",
+  "publisher": "GANCCNNJA7IHQJZAM6VF7YST2T6OOJ4AWK7MZ6NA5FFJXUBBQJ4BWDOI",
+  "uploadTx": "c32f652455c4ab21cf9887eb455fd6f6e44c8e2de652b09c4531e598a8422245",
+  "createTx": "58ae787474883a1e6822677c66dae3d3ab4dea601625f0391de2943ba98e2d82",
+  "liveUntilLedger": 8481262,
+  "droppedUpdate": 4,
+  "interval": {
+    "first": 6407662,
+    "last": 6407680
+  },
+  "beats": [
+    {
+      "n": 1,
+      "tone": 18,
+      "ledger": 6407662,
+      "txHash": "11d5997e4bc57c420d1aad150d1b1e75585c0395cf4aac4d704518081f83eaf7"
+    },
+    {
+      "n": 2,
+      "tone": 52,
+      "ledger": 6407663,
+      "txHash": "982b34d6293d109221b8286e764d378678ed28aec5bece39c96b513ef285af51"
+    },
+    {
+      "n": 3,
+      "tone": 130,
+      "ledger": 6407667,
+      "txHash": "bd644168ac7c17a3279fa75d0e6697d0ed5a421ee82569df4bbbe6f27326e93a"
+    },
+    {
+      "n": 4,
+      "tone": 190,
+      "ledger": 6407670,
+      "txHash": "fcb4d341d069af964730c79d7049fdd10a5365623c9bf7e15a7085556869ba59"
+    },
+    {
+      "n": 5,
+      "tone": 230,
+      "ledger": 6407673,
+      "txHash": "daf140739f796703d0484bbd14b45e2eda52a0af071fb036b8d2ff1552c7026b"
+    },
+    {
+      "n": 6,
+      "tone": 275,
+      "ledger": 6407674,
+      "txHash": "c851c88809019c60276877c5bbdcdcce8417981ab0376c3321f827d9cbb27a93"
+    },
+    {
+      "n": 7,
+      "tone": 330,
+      "ledger": 6407678,
+      "txHash": "744d8238883308d1babf9f615e4f355a5ca9b1b0754f91884ca8db7302853bbd"
+    }
+  ]
+}
