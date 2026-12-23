@@ -1,4 +1,8 @@
-**[▶ Download the demo video (1:47, narrated, MP4)](docs/demo.mp4?raw=true)**
+**Demo video (1:47, narrated)**
+
+https://github.com/user-attachments/assets/9e1772aa-48a8-4344-bfee-fd3fd0eee80a
+
+[Download the MP4](docs/demo.mp4?raw=true)
 
 # Quiet Frame
 
