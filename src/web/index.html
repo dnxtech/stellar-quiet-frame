@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' https://soroban-testnet.stellar.org https://horizon-testnet.stellar.org; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Quiet Frame: what can a blank claim?</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <h1>Quiet Frame</h1>
+      <p class="tagline">A blank frame is not a zero.</p>
+      <p>
+        Your animation shows one frame per Stellar Testnet ledger. A blank can mean the
+        contract did nothing, or that your recorder missed it. Quiet Frame says which of
+        the two you can honestly claim, and on what evidence.
+      </p>
+    </header>
+
+    <main>
+      <nav class="sources" aria-label="What to open">
+        <button type="button" data-source="demo">Demonstration capture</button>
+        <button type="button" data-source="empty">Empty ledgers</button>
+        <button type="button" data-source="file">Your capture file</button>
+        <button type="button" data-source="contract">Your contract</button>
+        <button type="button" data-source="transaction">Your transaction</button>
+      </nav>
+
+      <form class="ask" data-for="file" hidden novalidate>
+        <label>
+          Capture file (JSON)
+          <input type="file" id="file" accept=".json,application/json" />
+        </label>
+        <p class="hint">
+          A Quiet Frame capture, or the saved answer of an RPC
+          <code>getEvents</code> call. It is read in this browser and not uploaded.
+          <a href="data/demo-capture.json" download>Download the example</a>.
+        </p>
+      </form>
+
+      <form class="ask" data-for="contract" hidden novalidate>
+        <label class="wide">
+          Contract address
+          <input id="contract" spellcheck="false" autocomplete="off" placeholder="C…" />
+        </label>
+        <label class="wide">
+          Publisher (beacon only, optional)
+          <input id="publisher" spellcheck="false" autocomplete="off" placeholder="G…" />
+        </label>
+        <label>
+          First ledger (blank: around the latest event)
+          <input id="first" inputmode="numeric" autocomplete="off" />
+        </label>
+        <label>
+          Frames
+          <input id="length" type="number" min="1" max="120" value="30" />
+        </label>
+        <button type="submit">Record it now</button>
+      </form>
+
+      <form class="ask" data-for="transaction" hidden novalidate>
+        <label class="wide">
+          Testnet transaction hash that calls a contract
+          <input id="hash" spellcheck="false" autocomplete="off" />
+        </label>
+        <button type="submit">Open the ledgers around it</button>
+      </form>
+
+      <p id="status" role="status"></p>
+
+      <section id="sheet" hidden aria-labelledby="sheet-title">
+        <h2 id="sheet-title"></h2>
+        <p id="provenance" class="provenance"></p>
+
+        <div class="controls">
+          <button type="button" id="explain" class="primary">Explain the blanks</button>
+          <button type="button" id="play">Play the capture</button>
+          <fieldset id="judge" hidden>
+            <legend>Judge the frames against</legend>
+            <label
+              ><input type="radio" name="judge" value="alone" /> the capture alone</label
+            >
+            <label id="judge-saved">
+              <input type="radio" name="judge" value="saved" /> the saved reference
+            </label>
+            <label>
+              <input type="radio" name="judge" value="live" /> a live lookup now
+            </label>
+          </fieldset>
+        </div>
+        <p id="against" class="against" role="status"></p>
+
+        <div class="screen" aria-hidden="true">
+          <div id="lamp"></div>
+          <p id="caption"></p>
+        </div>
+
+        <ol id="frames" class="strip"></ol>
+        <ul id="summary" class="summary"></ul>
+        <article id="detail" aria-live="polite"></article>
+
+        <p class="tools">
+          <a id="download" download="capture.json">Download this capture</a>
+          <button type="button" id="restore" hidden>Put the removed updates back</button>
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Read only: the app holds no key and signs nothing. Testnet only. Beacon contract:
+        <a id="beacon-link" rel="noreferrer" target="_blank"></a>
+      </p>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

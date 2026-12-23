@@ -28,7 +28,13 @@ export function explain(
 ): Explanation {
   const notes: string[] = [];
   const usable = usableReference(capture, reference, notes);
-  const numbered = canUseNumbers(capture, usable, options, notes);
+  let numbered = canUseNumbers(capture, usable, options, notes);
+  if (numbered && usable && contradicted(capture, usable)) {
+    numbered = false;
+    notes.push(
+      "The capture holds an update the reference does not, so its numbers prove nothing.",
+    );
+  }
   const gaps = numbered ? findGaps(capture) : [];
   const headers = new Map(usable?.headers.map((h) => [h.sequence, h]));
 
@@ -167,6 +173,20 @@ function canUseNumbers(
     previous = update;
   }
   return true;
+}
+
+/** True when the capture lists something the reference shows never happened. */
+function contradicted(capture: Capture, reference: Reference): boolean {
+  const { covered } = reference;
+  if (!covered) return false;
+  return capture.updates.some(
+    (update) =>
+      update.ledger >= covered.first &&
+      update.ledger <= covered.last &&
+      !reference.updates.some(
+        (other) => other.ledger === update.ledger && same(update, other),
+      ),
+  );
 }
 
 const byNumber = (updates: Update[]) => [...updates].sort((a, b) => a.n! - b.n!);
