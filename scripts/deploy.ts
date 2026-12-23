@@ -1,6 +1,7 @@
 /**
  * Deploys the beacon to public Testnet, publishes the demonstration run while a
- * recorder follows it, and writes deployment.json and the built-in data files.
+ * recorder follows it, and writes deployment.json, the built-in data files and
+ * the deployment section of README.md.
  * Run with `npm run deploy`. Needs the Stellar CLI to build the contract.
  */
 import { execFileSync } from "node:child_process";
@@ -12,6 +13,7 @@ import { capture, liveReference } from "../src/net/observe.ts";
 import { Testnet } from "../src/net/testnet.ts";
 import { perform, type Step } from "../src/node/perform.ts";
 import { create, server, testnetKey, upload } from "../src/node/writer.ts";
+import { deploymentBlock, replaceBlock } from "./readme-block.ts";
 
 /** Published beats; the fourth is the one the recorder is told to discard. */
 const SCENARIO: Step[] = [
@@ -96,7 +98,7 @@ save("data/demo-capture.json", run.capture);
 save("data/demo-reference.json", demoReference);
 save("data/empty-capture.json", emptyCapture);
 save("data/empty-reference.json", emptyReference);
-save("deployment.json", {
+const deployment = {
   network: "testnet",
   deployedAt: new Date().toISOString(),
   contractId: created.contractId,
@@ -108,5 +110,11 @@ save("deployment.json", {
   droppedUpdate: run.capture.deliberateOmissions[0]?.n,
   interval: run.capture.interval,
   beats: run.beats,
-});
-console.log("Wrote deployment.json and data/. Update the IDs in README.md to match.");
+};
+save("deployment.json", deployment);
+const readme = join(root, "README.md");
+writeFileSync(
+  readme,
+  replaceBlock(readFileSync(readme, "utf8"), deploymentBlock(deployment)),
+);
+console.log("Wrote deployment.json, data/ and the deployment section of README.md.");
