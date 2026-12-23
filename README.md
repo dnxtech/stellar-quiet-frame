@@ -1,4 +1,4 @@
-**Demo video:** _add the video URL here_
+**[▶ Download the demo video (1:47, narrated, MP4)](docs/demo.mp4?raw=true)**
 
 # Quiet Frame
 
