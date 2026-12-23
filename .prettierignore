@@ -1,0 +1,6 @@
+dist/
+target/
+package-lock.json
+deployment.json
+data/
+contracts/**/test_snapshots/
