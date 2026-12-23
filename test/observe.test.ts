@@ -66,6 +66,22 @@ test("another contract has no storage fallback, so nothing is covered", async ()
   assert.match(reference.problems.join(" "), /RPC keeps events/);
 });
 
+test("another contract's events are never filtered down to false quiet", async () => {
+  const reference = await liveReference(
+    network({
+      wasmHash: async () => "something else",
+      events: async () => ({
+        updates: [{ ledger: 12 }],
+        covered: INTERVAL,
+        problems: [],
+      }),
+    }),
+    stream,
+    beacon,
+  );
+  assert.equal(reference.covered, null);
+});
+
 test("failed reads are reported, never turned into empty results", async () => {
   const down = async () => {
     throw new Error("offline");

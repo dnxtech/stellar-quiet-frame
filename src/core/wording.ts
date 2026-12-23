@@ -7,7 +7,10 @@ import type { Capture, Frame, Reference, Update } from "./types.ts";
 export const name = (update: Update) =>
   update.n === undefined ? "an update" : `update #${update.n}`;
 
-export function title(frame: Frame): string {
+/** A capture that follows one publisher can only speak for that publisher. */
+const scope = (capture: Capture) => (capture.publisher ? "publisher" : "contract");
+
+export function title(frame: Frame, capture: Capture): string {
   const { verdict } = frame;
   switch (verdict.kind) {
     case "update":
@@ -15,7 +18,7 @@ export function title(frame: Frame): string {
     case "quiet":
       if (verdict.zeroTransactions) return "Ledger closed · 0 transactions";
       return verdict.proofs.includes("reference")
-        ? "Ledger closed · nothing from this contract"
+        ? `Ledger closed · nothing from this ${scope(capture)}`
         : "Quiet · no update number is skipped";
     case "missing": {
       const what = frame.recorded.length > 0 ? "Partly missing" : "Missing";
@@ -79,7 +82,7 @@ export function reasons(
     }
     const total = header!.successful + header!.failed;
     const whose = total === 0 ? "" : `, with ${total} transactions in it`;
-    return `The ${source(reference!)} lists this contract's updates for the ledger and finds none. The ledger closed${whose}.`;
+    return `The ${source(reference!)} lists this ${scope(capture)}'s updates for the ledger and finds none. The ledger closed${whose}.`;
   });
 }
 

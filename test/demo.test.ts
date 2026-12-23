@@ -24,29 +24,23 @@ test("the demonstration capture holds every published update but one", () => {
 });
 
 test("one blank is missing and every other blank is a real quiet ledger", () => {
-  const result = explain(
-    parseCapture(load("demo-capture")),
-    parseReference(load("demo-reference")),
-    options,
-  );
+  const capture = parseCapture(load("demo-capture"));
+  const result = explain(capture, parseReference(load("demo-reference")), options);
   for (const frame of result.frames) {
     if (frame.recorded.length) continue;
     assert.equal(
-      title(frame),
+      title(frame, capture),
       frame.ledger === dropped.ledger
         ? "Missing from this capture · deliberately omitted"
-        : "Ledger closed · nothing from this contract",
+        : "Ledger closed · nothing from this publisher",
     );
   }
 });
 
 test("the empty control ledgers read as 0 transactions", () => {
-  const result = explain(
-    parseCapture(load("empty-capture")),
-    parseReference(load("empty-reference")),
-    options,
-  );
+  const capture = parseCapture(load("empty-capture"));
+  const result = explain(capture, parseReference(load("empty-reference")), options);
   for (const frame of result.frames) {
-    assert.equal(title(frame), "Ledger closed · 0 transactions");
+    assert.equal(title(frame, capture), "Ledger closed · 0 transactions");
   }
 });

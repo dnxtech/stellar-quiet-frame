@@ -34,7 +34,7 @@ Each frame of an interval gets one of these, after you press **Explain the blank
 | Frame says | It is claimed only when |
 | --- | --- |
 | Ledger closed · 0 transactions | the ledger header reports 0 successful and 0 failed transactions |
-| Ledger closed · nothing from this contract | a complete second look lists no update there, and the header shows the ledger closed |
+| Ledger closed · nothing from this contract (or publisher) | a complete second look lists no update there, and the header shows the ledger closed. "Publisher" when the capture follows only one |
 | Quiet · no update number is skipped | the updates on both sides carry consecutive numbers |
 | Missing from this capture | the second look holds an update the capture lacks ("deliberately omitted" if the capture declared that very update) |
 | Cannot verify | anything else: no evidence, an unreadable source, or a disagreement |
@@ -64,7 +64,7 @@ from saved files; a live lookup needs the internet.
 
 1. The demonstration capture opens with identical black blanks.
 2. Press **Explain the blanks**. Ledger by ledger, the blanks split into "nothing
-   from this contract" and one "Missing from this capture · deliberately omitted".
+   from this publisher" and one "Missing from this capture · deliberately omitted".
    Click that frame for the neighbouring ledger headers and the lost transaction.
 3. Choose **the capture alone**. The missing frame and its neighbours all turn to
    "Cannot verify": update #4 is gone, but the capture cannot say from where.

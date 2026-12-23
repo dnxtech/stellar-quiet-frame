@@ -60,7 +60,7 @@ export function detail(
   reference: Reference | null,
 ): Node[] {
   return [
-    el("h3", {}, `Ledger ${frame.ledger}: ${title(frame)}`),
+    el("h3", {}, `Ledger ${frame.ledger}: ${title(frame, capture)}`),
     ...reasons(frame, capture, reference).map((line) => el("p", {}, line)),
     el("p", {}, el("strong", {}, "Still unknown: "), limit(frame)),
     ...(frame.header && reference ? facts(frame.header, reference) : []),

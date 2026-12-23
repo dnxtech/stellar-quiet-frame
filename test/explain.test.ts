@@ -33,7 +33,7 @@ test("unbroken numbers prove quiet, and a skipped number is not placed", () => {
     zeroTransactions: false,
     proofs: ["numbering"],
   });
-  assert.equal(title(at(result, 11)), "Quiet · no update number is skipped");
+  assert.equal(title(at(result, 11), lossy), "Quiet · no update number is skipped");
   for (const ledger of [13, 14, 15, 16]) {
     const { verdict } = at(result, ledger);
     assert.equal(verdict.kind, "unknown", `ledger ${ledger}`);
@@ -51,8 +51,11 @@ test("a reference tells the lost update apart from the quiet ledgers", () => {
   const result = explain(lossy, referenceOf(published), numbered);
   assert.equal(at(result, 15).verdict.kind, "missing");
   assert.deepEqual(at(result, 15).absent, [published[2]]);
-  assert.equal(title(at(result, 15)), "Missing from this capture");
-  assert.equal(title(at(result, 14)), "Ledger closed · nothing from this contract");
+  assert.equal(title(at(result, 15), lossy), "Missing from this capture");
+  assert.equal(
+    title(at(result, 14), lossy),
+    "Ledger closed · nothing from this publisher",
+  );
   assert.equal(kinds(result).filter((k) => k === "missing").length, 1);
   assert.equal(kinds(result).includes("unknown"), false);
 });
@@ -62,9 +65,12 @@ test("an omission is called deliberate only when the capture declared that one",
     captureOf(lossy.updates, { deliberateOmissions: [{ n, note: "dropped" }] });
   const reference = referenceOf(published);
   const right = explain(declared(3), reference, numbered);
-  assert.equal(title(at(right, 15)), "Missing from this capture · deliberately omitted");
+  assert.equal(
+    title(at(right, 15), lossy),
+    "Missing from this capture · deliberately omitted",
+  );
   const wrong = explain(declared(9), reference, numbered);
-  assert.equal(title(at(wrong, 15)), "Missing from this capture");
+  assert.equal(title(at(wrong, 15), lossy), "Missing from this capture");
 });
 
 test("a declaration alone never makes a frame missing", () => {
@@ -78,13 +84,16 @@ test("a declaration alone never makes a frame missing", () => {
 test("0 transactions is claimed only from a header that reports zero of both", () => {
   const empty = referenceOf([], { headers: headers(0) });
   const result = explain(captureOf([]), empty, numbered);
-  assert.equal(title(at(result, 10)), "Ledger closed · 0 transactions");
+  assert.equal(title(at(result, 10), captureOf([])), "Ledger closed · 0 transactions");
 
   const failedOnly = referenceOf([], {
     headers: [{ ...header(10, 0), failed: 1 }],
   });
   const other = explain(captureOf([]), failedOnly, numbered);
-  assert.equal(title(at(other, 10)), "Ledger closed · nothing from this contract");
+  assert.equal(
+    title(at(other, 10), captureOf([])),
+    "Ledger closed · nothing from this publisher",
+  );
 });
 
 test("without a header, a reference cannot call a ledger closed or zero", () => {
@@ -107,6 +116,18 @@ test("a capture that lists something that never happened is not believed", () =>
   assert.equal(result.numbered, false);
 });
 
+test("a capture of a whole contract speaks for the contract", () => {
+  const whole = captureOf([]);
+  const reference = referenceOf([]);
+  delete whole.publisher;
+  delete reference.publisher;
+  const result = explain(whole, reference, unnumbered);
+  assert.equal(
+    title(at(result, 10), whole),
+    "Ledger closed · nothing from this contract",
+  );
+});
+
 test("a header with no transactions contradicts a listed update", () => {
   const result = explain(
     captureOf([beat(1, 10)]),
@@ -119,7 +140,7 @@ test("a header with no transactions contradicts a listed update", () => {
 test("a second update lost within a recorded ledger shows as partly missing", () => {
   const both = [beat(1, 10), beat(2, 10)];
   const result = explain(captureOf([both[0]!]), referenceOf(both), numbered);
-  assert.equal(title(at(result, 10)), "Partly missing from this capture");
+  assert.equal(title(at(result, 10), captureOf([])), "Partly missing from this capture");
 });
 
 test("a reference about another publisher or contract is ignored", () => {

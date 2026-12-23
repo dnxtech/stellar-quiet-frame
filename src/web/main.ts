@@ -41,6 +41,8 @@ let sheet: Sheet | null = null;
 let generation = 0;
 let timer: number | undefined;
 
+const isBeacon = async (address: string) =>
+  (await network.wasmHash(address)) === deployment.wasmHash;
 const status = (message: string) => (byId("status").textContent = message);
 const reason = (error: unknown) =>
   error instanceof Error ? error.message.split("\n")[0]! : String(error);
@@ -82,7 +84,7 @@ function frameButton(frame: Frame, current: Sheet): HTMLElement {
   const recorded = frame.recorded.length > 0;
   const label =
     explained && !(frame.verdict.kind === "update")
-      ? title(frame)
+      ? title(frame, current.capture)
       : recorded
         ? numbers || "update"
         : "blank";
@@ -328,6 +330,9 @@ onSubmit("contract", () => {
       }
       interval = around(found, length, latest);
     }
+    if (publisher && !(await isBeacon(address))) {
+      throw new Error("Only the beacon has publishers. Leave that field blank.");
+    }
     const capture = await recordNow(network, {
       contract: address,
       ...(publisher ? { publisher } : {}),
@@ -347,8 +352,11 @@ onSubmit("transaction", () => {
     if (!/^[0-9a-f]{64}$/.test(hash)) {
       throw new Error("A transaction hash is 64 hexadecimal characters.");
     }
-    const found = await network.transaction(hash);
-    const capture = await recordAround(network, found);
+    const { publisher, ...found } = await network.transaction(hash);
+    const capture = await recordAround(
+      network,
+      publisher && (await isBeacon(found.contract)) ? { ...found, publisher } : found,
+    );
     const outcome = found.successful ? "succeeded" : "failed and published nothing";
     return {
       heading: `Around your transaction: ${found.method} in ledger ${found.ledger}, which ${outcome}`,
@@ -411,7 +419,7 @@ byId("play").addEventListener("click", () => {
       ? `hsl(${tone ?? 45} 75% 62%)`
       : "transparent";
     byId("caption").textContent = current.explained
-      ? `${frame.ledger}: ${title(frame)}`
+      ? `${frame.ledger}: ${title(frame, current.capture)}`
       : String(frame.ledger);
     index++;
   };

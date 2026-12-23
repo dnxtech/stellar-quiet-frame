@@ -53,9 +53,13 @@ async function existing() {
   if (!Number.isInteger(length) || length < 1 || length > MAX_FRAMES) {
     throw new Error(`--ledgers takes a number from 1 to ${MAX_FRAMES}`);
   }
+  const address = contract(values.contract);
+  if (values.publisher && (await network.wasmHash(address)) !== deployment.wasmHash) {
+    throw new Error("Only the beacon has publishers. Drop --publisher.");
+  }
   const last = await network.latestLedger();
   return recordNow(network, {
-    contract: contract(values.contract),
+    contract: address,
     ...(values.publisher ? { publisher: account(values.publisher) } : {}),
     interval: { first: last - length + 1, last },
   });

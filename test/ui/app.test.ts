@@ -71,7 +71,10 @@ test("two blanks look identical until they are explained", async () => {
       await appearance(page, quiet),
       await appearance(page, dropped.ledger),
     );
-    assert.match(await text(page, frame(quiet)), /Ledger closed · nothing from/);
+    assert.match(
+      await text(page, frame(quiet)),
+      /Ledger closed · nothing from this publisher/,
+    );
     assert.match(
       await text(page, frame(dropped.ledger)),
       /Missing from this capture · deliberately omitted/,

@@ -233,7 +233,6 @@ export class Testnet implements Network {
       if (!covered) return end;
       const last = updates.at(-1);
       if (last) return last.ledger;
-      if (latestLedger - end > 6 * span) break;
     }
     return null;
   }

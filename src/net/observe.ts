@@ -102,7 +102,13 @@ export async function liveReference(
   const sources: string[] = [];
   let { covered } = events;
   let updates = own(capture, events.updates);
-  if (events.covered) sources.push("RPC contract events");
+  if (publisher && !numbered) {
+    // Another contract's events name no publisher, so filtering them by one
+    // would turn real activity into apparent quiet.
+    covered = null;
+    problems.push("Updates cannot be told apart by publisher outside the beacon.");
+  }
+  if (covered) sources.push("RPC contract events");
   if (stored?.covered) {
     sources.push("the beacon's contract storage");
     const hashes = new Map(updates.map((u) => [u.n, u]));

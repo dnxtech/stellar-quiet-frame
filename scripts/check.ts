@@ -37,7 +37,7 @@ try {
       : "Judged from the SAVED CAPTURE alone",
   );
   for (const frame of explanation.frames) {
-    console.log(`  ledger ${frame.ledger}  ${title(frame)}`);
+    console.log(`  ledger ${frame.ledger}  ${title(frame, capture)}`);
   }
   console.log(summary(explanation, capture).join("\n"));
 } catch (error) {

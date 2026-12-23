@@ -42,7 +42,10 @@ test("a live lookup finds the omitted update and the quiet ledgers", async () =>
     numberedContracts: [deployment.contractId],
   });
   assert.equal(
-    title(result.frames.find((f) => f.ledger === dropped.ledger)!),
+    title(
+      result.frames.find((f) => f.ledger === dropped.ledger)!,
+      capture,
+    ),
     "Missing from this capture · deliberately omitted",
   );
   assert.equal(result.frames.filter((f) => f.verdict.kind === "unknown").length, 0);
