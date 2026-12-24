@@ -1,6 +1,6 @@
 **Demo video (1:47, narrated)**
 
-https://github.com/user-attachments/assets/9e1772aa-48a8-4344-bfee-fd3fd0eee80a
+https://github.com/user-attachments/assets/54d67c30-dfe6-4a6d-9fba-f9e4ea7b0be4
 
 [Download the MP4](docs/demo.mp4?raw=true)
 
